@@ -3,11 +3,10 @@ return {
     "pittcat/codex.nvim",
     cmd = { "CodexOpen", "CodexToggle", "CodexSendPath", "CodexSendSelection" },
     opts = {
-      terminal = { direction = "vertical", position = "right", size = 0.40 },
+      terminal = { direction = "vertical", position = "right", size = 0.5 },
     },
     keys = {
       { "<leader>aa", "<cmd>CodexToggle<cr>", desc = "Codex: Toggle" },
-      { "<leader>a@", "<cmd>CodexOpen<cr>", desc = "Codex: Open" },
       { "<leader>af", "<cmd>CodexSendPath<cr>", desc = "Codex: Send file" },
       { "<leader>as", ":'<,'>CodexSendSelection<cr>", mode = "v", desc = "Codex: Send selection" },
     },
