@@ -3,6 +3,11 @@ return {
     "pittcat/codex.nvim",
     cmd = { "CodexOpen", "CodexToggle", "CodexSendPath", "CodexSendSelection" },
     opts = {
+      extra_args = {
+        "-c", "tui.notifications=true",
+        "-c", 'tui.notification_condition="always"',
+        "-c", 'tui.notification_method="osc9"',
+      },
       terminal = { direction = "vertical", position = "right", size = 0.5 },
     },
     keys = {
@@ -11,6 +16,20 @@ return {
       { "<leader>as", ":'<,'>CodexSendSelection<cr>", mode = "v", desc = "Codex: Send selection" },
     },
     init = function()
+      vim.api.nvim_create_autocmd("TermRequest", {
+        group = vim.api.nvim_create_augroup("CodexNotificationSound", { clear = true }),
+        desc = "Play a sound for Codex terminal notifications",
+        callback = function(event)
+          if not vim.startswith(event.data.sequence, "\027]9;") then
+            return
+          end
+          local terminal = package.loaded["codex.terminal"]
+          if terminal and terminal.get_active_terminal_bufnr() == event.buf then
+            vim.system({ "paplay", "/usr/share/sounds/freedesktop/stereo/message.oga" })
+          end
+        end,
+      })
+
       vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>")
 
       -- Added Ctrl+h/j/k/l navigation for terminal mode
