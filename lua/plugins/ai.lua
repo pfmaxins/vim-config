@@ -4,9 +4,12 @@ return {
     cmd = { "CodexOpen", "CodexToggle", "CodexSendPath", "CodexSendSelection" },
     opts = {
       extra_args = {
-        "-c", "tui.notifications=true",
-        "-c", 'tui.notification_condition="always"',
-        "-c", 'tui.notification_method="osc9"',
+        "-c",
+        "tui.notifications=true",
+        "-c",
+        'tui.notification_condition="always"',
+        "-c",
+        'tui.notification_method="osc9"',
       },
       terminal = { direction = "vertical", position = "right", size = 0.5 },
     },
@@ -25,7 +28,8 @@ return {
           end
           local terminal = package.loaded["codex.terminal"]
           if terminal and terminal.get_active_terminal_bufnr() == event.buf then
-            vim.system({ "paplay", "/usr/share/sounds/freedesktop/stereo/message.oga" })
+            vim.system({ "paplay", "/usr/share/sounds/freedesktop/stereo/dialog-information.oga" })
+            vim.system({ "paplay", "/usr/share/sounds/freedesktop/stereo/dialog-information.oga" })
           end
         end,
       })
